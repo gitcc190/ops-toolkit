@@ -1,0 +1,35 @@
+# ---- 环境变量与密钥 ----
+.env
+*.env
+!.env.example
+!*.env.example
+conf/backup.env
+*.pem
+*.key
+id_rsa
+
+# ---- 日志与备份产物 ----
+*.log
+logs/
+backup/
+backups/
+!samples/access.log
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 编辑器与系统 ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- 运行时产物 ----
+*.tmp
+proc_guard_*.json
