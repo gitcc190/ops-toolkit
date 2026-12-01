@@ -1,0 +1,17 @@
+# 主机清单实例
+# 用法：python3 python/batch_ssh.py -H hosts.example.txt -c "uptime" -u ops -K
+~/.ssh/id_ed25519
+# 格式：每行一台，IP或域名，可带端口（IP:PORT）
+# 空行与#开头的行会被忽略
+
+# ubuntu主控机本身
+127.0.0.1
+
+# 实验环境里的centos虚拟机（按实际替换）
+192.0.2.11
+
+# 实验环境里的kali虚拟机
+192.0.2.12
+
+# 带默认端口的写法
+192.0.2.13:2222

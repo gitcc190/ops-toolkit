@@ -33,3 +33,4 @@ Thumbs.db
 # ---- 运行时产物 ----
 *.tmp
 proc_guard_*.json
+hosts.txt
