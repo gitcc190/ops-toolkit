@@ -1,0 +1,38 @@
+# ---- 版本控制 ----
+.git
+.gitignore
+
+# ---- python缓存 ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 日志备份 ----
+*.logs/
+backup/
+backups/
+
+# ---- 敏感配置 ----
+.env
+*.env
+!*.env.example
+conf/backup.env
+hosts.txt
+
+# ---- 编辑器与系统 ----
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---- 文档（镜像里不需要） ----
+docs/
+README.md
+
+# ---- Docker自身 ----
+Dockerfile
+.dockerignore

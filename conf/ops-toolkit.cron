@@ -1,0 +1,23 @@
+# --------------------------------------------------
+# ops-toolkit.cron -- crontab 示例
+# 安装方式：
+#    crontab conf/ops-toolkit.cron
+#    (不要用 crontab -e 手工粘贴，容易漏行)
+# 查看是否生效：
+#    crontab -l
+# 看 cron 执行日志：
+#    grep CRON /var/log/syslog
+# ---------------------------------------------------
+
+# 注意：corn 环境的PATH很短，脚本里要么用绝对路径，要么在顶部补PATH
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+SHELL=/bin/bash
+# 每5分钟检查一次磁盘，超过85%记录告警
+# 2>&1 把stderr 也写进日志，否则标准错误会丢
+*/5 * * * * /opt/ops-toolkit/scripts/disk_alert.sh - 85 >> /var/log/ops-toolkit/disk_alert.log 2>&1
+
+# 每天凌晨两点备份MYSQL
+0 2 * * * /opt/ops-toolkit/scripts/mysql_backup.sh -c /opt/ops-toolkit/conf/backup.env >> /var/log/ops-toolkit/mysql_backup.log 2>&1
+
+# 每天早上8点统计前一天的Nginx Top10 IP
+0 8 * * * /opt/ops-toolkit/scripts/nginx_top_ip.sh -n 10 -f /var/log/nginx/access.log >> /var/log/ops-toolkit/nginx_top.log 2>&1
