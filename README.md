@@ -143,7 +143,6 @@ ops-toolkit/
 
 ## 踩坑记录
 
-完整版见 [docs/troubleshooting.md](docs/troubleshooting.md)，这里挑四条最典型的：
 
 1. **`df` 用 `-h` 解析会翻车**：`df -h` 的容量列带单位（`19G`），awk 比大小会按字符串比较，
    `100%` 反而小于 `9%`。必须用 `df -P` 拿纯数字列，再去掉 `%` 转数值。
